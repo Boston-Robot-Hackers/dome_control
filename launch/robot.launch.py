@@ -8,7 +8,7 @@
 #
 # Usage:
 #   bl dome_control robot.launch.py              # this package alone
-#   bl dome2 robot.launch.py --options "d c"     # via dome2's "control" subsystem
+#   bl dome2 dev.launch.py                       # via dome2, with vision (base running)
 """Start dome_control's robot-side nodes.
 
 Starts behavior_manager, telemetry and spin_survey. spin_survey's params come
