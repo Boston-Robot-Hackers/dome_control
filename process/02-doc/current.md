@@ -14,6 +14,9 @@
 
 ### Next
 
+**Not in order.** The order across DOME packages is dome2's
+`stack/backlog-rank.md`; `make -C ~/ros2_ws/src/dome2 backlog` prints it.
+
 - **Safety, from the rebuild:** `stop` can't interrupt motion in
   `behavior_manager` (motion blocks its only executor thread). See
   `process/01-literate/13-motion_behavior.md`.
