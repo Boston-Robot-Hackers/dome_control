@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # spin_survey_node — ROS2 node: 360° spin survey, triggered via /survey/start service
 # Author: Pito Salas and Claude Code
-# Version: 1
+# Version: 2
 # Created: 2026-11-19
-# Updated: 2026-11-19
+# Updated: 2026-12-05
 # Open Source Under MIT license
 
 import rclpy
@@ -32,7 +32,8 @@ class SpinSurveyNode(Node):
         for name in SpinSurveyConfig.model_fields:
             self.declare_parameter(name, getattr(cfg, name))
 
-        self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel", 10)
+        # dome2's twist_mux input; only twist_mux publishes /cmd_vel (dome2 F14)
+        self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel_control", 10)
         self.done_pub = self.create_publisher(Bool, "/spin_survey/done", 10)
         self.paused_pub = self.create_publisher(Bool, "/spin_survey/paused", 10)
         self.srv = self.create_service(Trigger, "/survey/start", self.on_start)

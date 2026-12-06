@@ -22,7 +22,8 @@ class MovementApi(base.BaseApi):
     def __init__(self, config_manager: cm.ConfigManager = None):
         super().__init__("movement_api", config_manager)
 
-        self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel", 1)
+        # dome2's twist_mux input; only twist_mux publishes /cmd_vel (dome2 F14)
+        self.cmd_vel_pub = self.create_publisher(Twist, "/cmd_vel_control", 1)
         self.odom_sub = self.create_subscription(
             Odometry,
             "/odom",

@@ -26,7 +26,8 @@ Three layers:
   Hardware (motors, sensors, OAK-D) is on the other end of ROS2 topics;
   this package only publishes/subscribes. Never import hardware SDKs directly.
 - All movement APIs use `std_msgs/String` JSON on `/intent` for high-level commands;
-  direct `/cmd_vel` for low-level movement
+  `Twist` for low-level movement, on `/cmd_vel_control` (one of dome2's
+  `twist_mux` inputs, F14); nothing here publishes `/cmd_vel`
 - Fully offline — no cloud services
 - Package installable via `pip3 install -e . --break-system-packages` and buildable
   with `colcon build`
