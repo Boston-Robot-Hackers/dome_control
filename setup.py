@@ -19,6 +19,8 @@ setup(
         ],
     },
     install_requires=["setuptools", "click", "prompt_toolkit"],
+    # colcon test runs pytest only if it is declared here.
+    extras_require={"test": ["pytest"]},
     zip_safe=True,
     maintainer="your_name",
     maintainer_email="your_email@example.com",
