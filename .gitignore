@@ -4,3 +4,5 @@ piper_model/
 .Python
 __pycache__/
 .ruff_cache/
+# macOS Finder metadata: never useful in the repo
+.DS_Store
